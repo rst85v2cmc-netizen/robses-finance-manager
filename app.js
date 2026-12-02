@@ -17,14 +17,21 @@ const defaults={
  income:{salary:0,other:0},etf:{invested:0,value:0,monthlyPlan:550}
 };
 let state=loadState(),tab='dashboard',modalHandler=null;
-// Migration: Trade Republic is a current account; ETF holdings are tracked separately.
+// Migration v1.3: normalize Trade Republic to a current account and keep ETF holdings separate.
 function migrateLegacyData(){
  let changed=false;
- const tr=state.accounts.find(x=>String(x.name).toLowerCase()==='trade republic');
- if(tr && tr.type!=='Girokonto'){tr.type='Girokonto';changed=true;}
- let depot=state.accounts.find(x=>x.name==='ETF-Depot' && x.type==='Depot');
- if(!depot){state.accounts.push({id:5,name:'ETF-Depot',type:'Depot',balance:Math.max(0,Number(state.etf?.value)||0)});changed=true;}
- else if(Number(depot.balance)!==Number(state.etf?.value||0)){depot.balance=Math.max(0,Number(state.etf?.value)||0);changed=true;}
+ const tradeRepublicAccounts=state.accounts.filter(x=>String(x.name||'').trim().toLowerCase()==='trade republic');
+ for(const account of tradeRepublicAccounts){
+  if(account.type!=='Girokonto'){account.type='Girokonto';changed=true;}
+ }
+ // Ensure a separate ETF depot exists. Preserve an existing depot balance; initialize from ETF value only if new.
+ let depot=state.accounts.find(x=>String(x.name||'').trim().toLowerCase()==='etf-depot');
+ if(!depot){
+  state.accounts.push({id:Date.now()+17,name:'ETF-Depot',type:'Depot',balance:Math.max(0,Number(state.etf?.value)||0)});
+  changed=true;
+ }else if(depot.type!=='Depot'){
+  depot.type='Depot';changed=true;
+ }
  if(changed)localStorage.setItem(KEY,JSON.stringify(state));
 }
 migrateLegacyData();
