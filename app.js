@@ -23,8 +23,8 @@ function migrateLegacyData(){
  const tr=state.accounts.find(x=>String(x.name).toLowerCase()==='trade republic');
  if(tr && tr.type!=='Girokonto'){tr.type='Girokonto';changed=true;}
  let depot=state.accounts.find(x=>x.name==='ETF-Depot' && x.type==='Depot');
- if(!depot){state.accounts.push({id:5,name:'ETF-Depot',type:'Depot',balance:num(state.etf?.value)});changed=true;}
- else if(Number(depot.balance)!==Number(state.etf?.value||0)){depot.balance=num(state.etf?.value);changed=true;}
+ if(!depot){state.accounts.push({id:5,name:'ETF-Depot',type:'Depot',balance:Math.max(0,Number(state.etf?.value)||0)});changed=true;}
+ else if(Number(depot.balance)!==Number(state.etf?.value||0)){depot.balance=Math.max(0,Number(state.etf?.value)||0);changed=true;}
  if(changed)localStorage.setItem(KEY,JSON.stringify(state));
 }
 migrateLegacyData();
