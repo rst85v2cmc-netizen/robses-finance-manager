@@ -1,4 +1,4 @@
-const CACHE='finance-manager-v3';
+const CACHE='finance-manager-v4';
 const ASSETS=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icon.svg'];
 
 self.addEventListener('install',event=>{
