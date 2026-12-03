@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#172b28">
+  <meta name="theme-color" content="#0F3D34">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Finance">
-  <title>Personal Finance Manager</title>
+  <meta name="apple-mobile-web-app-title" content="ROBINANCE">
+  <title>ROBINANCE – Deine Finanzübersicht</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="top">
-    <div class="brand"><div class="mark">₣</div><div><strong>FINANCE MANAGER</strong><small>PERSONAL EDITION</small></div></div>
+    <div class="brand"><img class="brand-mark" src="icon.svg" alt=""><div><strong>ROBINANCE</strong><small>DEINE FINANZÜBERSICHT</small></div></div>
     <button class="icon-btn" id="backupBtn" aria-label="Backup export">↧</button>
   </header>
   <main>
@@ -31,13 +31,14 @@
     <nav class="tabs" aria-label="Hauptnavigation">
       <button class="tab active" data-tab="dashboard">Übersicht</button>
       <button class="tab" data-tab="accounts">Konten</button>
-      <button class="tab" data-tab="debts">Schulden</button>
+      <button class="tab" data-tab="debts">Forderungen</button>
+      <button class="tab" data-tab="card">Kreditkarte</button>
       <button class="tab" data-tab="activity">Buchungen</button>
       <button class="tab" data-tab="planning">Planung</button>
       <button class="tab" data-tab="settings">Backup</button>
     </nav>
     <section id="view" aria-live="polite"></section>
-    <p class="privacy">🔒 Deine Daten werden lokal in diesem Browser auf diesem Gerät gespeichert. Es gibt keine Bankverbindung und keinen Cloud-Sync.</p>
+    <p class="privacy">Deine Daten bleiben lokal auf diesem Gerät. Keine Bankverbindung, kein Cloud-Sync.</p>
   </main>
   <input type="file" id="restoreFile" accept="application/json,.json" hidden>
   <dialog id="modal"><form method="dialog" id="modalForm"><div class="modal-head"><strong id="modalTitle"></strong><button class="icon-btn" value="cancel" aria-label="Schließen">×</button></div><div id="modalBody"></div><div class="modal-actions"><button class="btn secondary" value="cancel">Abbrechen</button><button class="btn" id="modalSave" value="default">Speichern</button></div></form></dialog>

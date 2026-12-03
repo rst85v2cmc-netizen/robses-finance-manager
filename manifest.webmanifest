@@ -1,18 +1,11 @@
 {
-  "name": "Personal Finance Manager",
-  "short_name": "Finance",
+  "name": "ROBINANCE – Deine Finanzübersicht",
+  "short_name": "ROBINANCE",
   "description": "Persönliche Finanzübersicht mit lokaler Datenspeicherung",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f4f6f4",
-  "theme_color": "#172b28",
+  "background_color": "#F5EDE1",
+  "theme_color": "#0F3D34",
   "lang": "de",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }

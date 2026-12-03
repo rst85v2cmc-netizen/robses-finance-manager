@@ -1,4 +1,4 @@
-const CACHE='finance-manager-v4';
+const CACHE='robinance-v1';
 const ASSETS=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icon.svg'];
 
 self.addEventListener('install',event=>{
@@ -12,7 +12,7 @@ self.addEventListener('install',event=>{
 self.addEventListener('activate',event=>{
   event.waitUntil((async()=>{
     const keys=await caches.keys();
-    await Promise.all(keys.filter(key=>key.startsWith('finance-manager-') && key!==CACHE).map(key=>caches.delete(key)));
+    await Promise.all(keys.filter(key=>(key.startsWith('finance-manager-') || key.startsWith('robinance-')) && key!==CACHE).map(key=>caches.delete(key)));
     await self.clients.claim();
   })());
 });
