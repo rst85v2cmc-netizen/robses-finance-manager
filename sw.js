@@ -1,5 +1,5 @@
-const CACHE='robinance-v1';
-const ASSETS=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icon.svg'];
+const CACHE='robinance-v2';
+const ASSETS=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icon.svg','./apple-touch-icon.png'];
 
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{

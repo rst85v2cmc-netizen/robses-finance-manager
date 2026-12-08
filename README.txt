@@ -9,3 +9,5 @@ Update-Hinweis:
 - Die neue Service-Worker-Version robinance-v1 lädt die aktualisierten Dateien.
 
 Kreditkarte: Umsätze werden als offene Verbindlichkeit gespeichert. Bei der Abrechnung wird das ausgewählte Konto belastet und der offene Umsatz als bezahlt markiert. Dadurch wird der Aufwand nicht doppelt im Nettovermögen berücksichtigt.
+
+Update v2: Kreditkartenbereich in Konten integriert; Kartenumsätze können bearbeitet und gelöscht werden. iOS App Icon als apple-touch-icon.png ergänzt.
